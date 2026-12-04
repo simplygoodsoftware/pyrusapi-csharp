@@ -1,10 +1,10 @@
-﻿using Newtonsoft.Json.Converters;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
+using Pyrus.ApiClient.JsonConverters;
 using System.Runtime.Serialization;
 
 namespace PyrusApiClient
 {
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(StringEnumWithDefaultConverter), (int)Default)]
 	public enum SourceType
 	{
 		[EnumMember(Value = "default")] Default = 0,
@@ -80,5 +80,6 @@ namespace PyrusApiClient
 		[EnumMember(Value = "sage_intacct_items")] SageIntacct_Items = 72,
 		[EnumMember(Value = "sage_intacct_classes")] SageIntacct_Classes = 73,
 		[EnumMember(Value = "quickbooks_unit_of_measure")] Quickbooks_UnitOfMeasure = 80,
+		[EnumMember(Value = "paychex_employees")] PayChex_Employees = 81,
 	}
 }
