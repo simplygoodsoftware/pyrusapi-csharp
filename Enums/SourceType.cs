@@ -1,10 +1,10 @@
-﻿using Newtonsoft.Json.Converters;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
+using Pyrus.ApiClient.JsonConverters;
 using System.Runtime.Serialization;
 
 namespace PyrusApiClient
 {
-	[JsonConverter(typeof(StringEnumConverter))]
+	[JsonConverter(typeof(StringEnumWithDefaultConverter), (int)Default)]
 	public enum SourceType
 	{
 		[EnumMember(Value = "default")] Default = 0,
