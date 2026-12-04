@@ -42,6 +42,17 @@ namespace Pyrus.ApiClient.Requests.Builders
 			return this;
 		}
 
+		public UpdateBotRequestBuilder ChangeAiSettings(
+			string prompt = null,
+			int? executionDelaySeconds = null,
+			bool? allowWriteToExternalChannels = null)
+		{
+			_request.Prompt = prompt ?? _request.Prompt;
+			_request.ExecutionDelaySeconds = executionDelaySeconds ?? _request.ExecutionDelaySeconds;
+			_request.AllowWriteToExternalChannels = allowWriteToExternalChannels ?? _request.AllowWriteToExternalChannels;
+			return this;
+		}
+
 		public UpdateBotRequestBuilder ChangeDescription(string botDescription)
 		{
 			_request.BotDescription = botDescription;
