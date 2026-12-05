@@ -58,6 +58,19 @@ namespace Pyrus.ApiClient.Responses
 		[JsonProperty("time_zone_offset")]
 		public int? TimeZoneOffset { get; set; }
 
+		/// <summary>The bot type is webhook, ai, or script.</summary>
+		[JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+		public string Type { get; set; }
+
+		[JsonProperty("prompt", NullValueHandling = NullValueHandling.Ignore)]
+		public string Prompt { get; set; }
+
+		[JsonProperty("execution_delay_seconds", NullValueHandling = NullValueHandling.Ignore)]
+		public int? ExecutionDelaySeconds { get; set; }
+
+		[JsonProperty("allow_write_to_external_channels", NullValueHandling = NullValueHandling.Ignore)]
+		public bool? AllowWriteToExternalChannels { get; set; }
+
 		public Bot Bot =>
 			new Bot
 			{
@@ -76,7 +89,11 @@ namespace Pyrus.ApiClient.Responses
 				Rights = Rights,
 				SendOnlyLastComment = SendOnlyLastComment,
 				Locale = Locale,
-				TimeZoneOffset = TimeZoneOffset
+				TimeZoneOffset = TimeZoneOffset,
+				Type = Type,
+				Prompt = Prompt,
+				ExecutionDelaySeconds = ExecutionDelaySeconds,
+				AllowWriteToExternalChannels = AllowWriteToExternalChannels
 			};
 
 	}

@@ -18,6 +18,19 @@ namespace Pyrus.ApiClient.Requests.Builders
 			return this;
 		}
 
+		public CreateBotRequestBuilder AsAiBot(
+			string prompt,
+			int? executionDelaySeconds = null,
+			bool? allowWriteToExternalChannels = null)
+		{
+			_request.Type = "ai";
+			_request.HookUrl = null;
+			_request.Prompt = prompt;
+			_request.ExecutionDelaySeconds = executionDelaySeconds;
+			_request.AllowWriteToExternalChannels = allowWriteToExternalChannels;
+			return this;
+		}
+
 		/// <summary>
 		/// Sets the IDs of the initial bot supervisors. Each call replaces the list in the request.
 		/// </summary>
