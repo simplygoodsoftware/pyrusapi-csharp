@@ -247,6 +247,16 @@ namespace PyrusApiClient.Builders
 			return this;
 		}
 
+		public FormTaskCommentBuilder SendToHeadHunterChannel()
+		{
+			Comment.Channel = new Channel
+			{
+				Type = ChannelType.HeadHunter
+			};
+
+			return this;
+		}
+
 		public FormTaskCommentBuilder EditExistingComment(long commentId)
 		{
 			Comment.EditCommentId = commentId;
