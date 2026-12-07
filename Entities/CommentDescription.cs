@@ -15,9 +15,9 @@ namespace Pyrus.ApiClient.Requests
         public int TaskId { get; set; }
         
         /// <summary>
-        /// Идентификатор последнего известного изменения
+        /// Идентификатор последнего известного изменения. Значение 0 пропускает проверку версии задачи.
         /// </summary>
-        [JsonProperty("previous_note_id")]
+        [JsonProperty("previous_note_id", DefaultValueHandling = DefaultValueHandling.Ignore)]
         public long PreviousNoteId { get; set; }
         
         /// <summary>

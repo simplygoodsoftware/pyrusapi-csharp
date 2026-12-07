@@ -16,6 +16,9 @@ namespace PyrusApiClient
 		[JsonProperty("is_pinned", NullValueHandling = NullValueHandling.Ignore)]
 		public bool? IsPinned { get; set; }
 
+		[JsonProperty("merged_comments", NullValueHandling = NullValueHandling.Ignore)]
+		public List<TaskComment> MergedComments { get; set; }
+
 		[JsonProperty("text")]
 		public string Text { get; set; }
 
