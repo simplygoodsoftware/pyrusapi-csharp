@@ -230,7 +230,7 @@ namespace PyrusApiClient
             if (accessToken != null)
                 Token = accessToken;
 
-            var response = await this.RunQuery<MultipleTasksChangeResponse>(() => RequestHelper.PostRequest(this, $"{ClientSettings.Origin}{TasksEndpoint}/{CommentSuffix}", request, Token));
+            var response = await this.RunQuery<MultipleTasksChangeResponse>(() => RequestHelper.PostRequest(this, $"{ClientSettings.Origin}{TasksEndpoint}{CommentSuffix}", request, Token));
             return response;
         }
 

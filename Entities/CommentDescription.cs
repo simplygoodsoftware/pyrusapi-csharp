@@ -15,9 +15,9 @@ namespace Pyrus.ApiClient.Requests
         public int TaskId { get; set; }
         
         /// <summary>
-        /// Идентификатор последнего известного изменения
+        /// The last known comment ID. Use 0 to skip the task version check.
         /// </summary>
-        [JsonProperty("previous_note_id")]
+        [JsonProperty("previous_note_id", DefaultValueHandling = DefaultValueHandling.Ignore)]
         public long PreviousNoteId { get; set; }
         
         /// <summary>

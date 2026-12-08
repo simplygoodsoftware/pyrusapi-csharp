@@ -124,5 +124,11 @@ namespace PyrusApiClient
 
         [JsonProperty("skip_auto_reopen")]
         public bool? SkipAutoReopen { get; set; }
+
+        /// <summary>
+        /// Pins or unpins an existing comment. May only be combined with SkipNotification and SkipAutoReopen.
+        /// </summary>
+        [JsonProperty("pin", NullValueHandling = NullValueHandling.Ignore)]
+        public TaskCommentPin Pin { get; set; }
     }
 }

@@ -10,6 +10,12 @@ namespace PyrusApiClient
 		[JsonProperty("id")]
 		public long Id { get; set; }
 
+		[JsonProperty("pin", NullValueHandling = NullValueHandling.Ignore)]
+		public TaskCommentPin Pin { get; set; }
+
+		[JsonProperty("is_pinned", NullValueHandling = NullValueHandling.Ignore)]
+		public bool? IsPinned { get; set; }
+
 		[JsonProperty("text")]
 		public string Text { get; set; }
 
