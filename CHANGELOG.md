@@ -6,7 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.12.0] - 2026-12-07
 ### Added
-- Pin and unpin task comments and private notes in single and batch requests. Task comment responses expose pin events and current pin state.
+- Pin and unpin task comments and private notes in single and batch requests, including through the `WithPin` builder method.
+- Read pin events and current pin state in comments returned by single and batch requests.
+
+### Fixed
+- Use the correct URL for batch comment requests and omit `previous_note_id` when it is zero.
 
 ## [5.11.0] - 2026-12-04
 ### Added
