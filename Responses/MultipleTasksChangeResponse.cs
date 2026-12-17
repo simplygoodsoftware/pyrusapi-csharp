@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using PyrusApiClient;
+using Pyrus.ApiClient.JsonConverters;
 
 namespace Pyrus.ApiClient.Requests
 {
@@ -11,7 +12,8 @@ namespace Pyrus.ApiClient.Requests
         /// <summary>
         /// Задачи после изменения
         /// </summary>
-        [JsonProperty("tasks")]
+        /// <remarks>Returned tasks are deserialized as TaskWithComments.</remarks>
+        [JsonProperty("tasks", ItemConverterType = typeof(TaskWithCommentsJsonConverter))]
         public Task[] Tasks { get; set; }
     }
 }

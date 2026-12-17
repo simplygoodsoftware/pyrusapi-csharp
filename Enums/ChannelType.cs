@@ -74,5 +74,8 @@ namespace PyrusApiClient
 
         [EnumMember(Value = "max_messenger")]
         MaxMessenger = 22,
+
+        [EnumMember(Value = "head_hunter")]
+        HeadHunter = 23,
     }
 }

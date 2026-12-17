@@ -167,6 +167,15 @@ namespace PyrusApiClient.Builders
 			return (T)this;
 		}
 
+		/// <summary>
+		/// Pins or unpins an existing comment. May only be combined with WithSkipNotification and WithSkipAutoReopen.
+		/// </summary>
+		public T WithPin(long commentId, bool isPinned = true)
+		{
+			Comment.Pin = new TaskCommentPin { CommentId = commentId, IsPinned = isPinned };
+			return (T)this;
+		}
+
 		public T WithSkipNotification(bool skip = true)
 		{
 			Comment.SkipNotification = skip;
